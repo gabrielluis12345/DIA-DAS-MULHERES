@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dia das Mulheres</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#0f0f14;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAV */
+
+nav{
+
+position:fixed;
+width:100%;
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.4);
+backdrop-filter: blur(10px);
+z-index:100;
+
+}
+
+.logo{
+
+font-weight:700;
+font-size:20px;
+
+}
+
+/* HERO */
+
+.hero{
+
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:radial-gradient(circle at top,#7b2ff7,#0f0f14 70%);
+
+}
+
+.hero h1{
+
+font-size:64px;
+margin-bottom:20px;
+letter-spacing:-2px;
+
+}
+
+.hero p{
+
+max-width:600px;
+font-size:20px;
+opacity:0.8;
+margin-bottom:40px;
+
+}
+
+.hero button{
+
+padding:16px 50px;
+border:none;
+border-radius:40px;
+background:white;
+color:black;
+font-weight:600;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+
+}
+
+.hero button:hover{
+
+transform:scale(1.07);
+
+}
+
+/* GALERIA */
+
+.gallery{
+
+padding:120px 10%;
+text-align:center;
+
+}
+
+.gallery h2{
+
+font-size:42px;
+margin-bottom:15px;
+
+}
+
+.gallery p{
+
+opacity:0.7;
+margin-bottom:80px;
+
+}
+
+/* GRID */
+
+.grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:60px;
+
+}
+
+/* POLAROID */
+
+.polaroid{
+
+background:white;
+padding:18px 18px 55px;
+border-radius:6px;
+box-shadow:0 20px 60px rgba(0,0,0,0.5);
+cursor:pointer;
+transition:0.4s;
+
+}
+
+.polaroid:hover{
+
+transform:translateY(-12px) scale(1.04);
+
+}
+
+.polaroid img{
+
+width:100%;
+border-radius:4px;
+margin-bottom:12px;
+
+}
+
+.caption{
+
+color:#333;
+font-size:15px;
+
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:200;
+
+}
+
+.lightbox img{
+
+max-width:90%;
+max-height:80%;
+border-radius:10px;
+
+}
+
+/* CORAÇÕES */
+
+.hearts{
+
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+
+}
+
+.heart{
+
+position:absolute;
+font-size:20px;
+animation:float 7s linear infinite;
+
+}
+
+@keyframes float{
+
+0%{transform:translateY(100vh);opacity:0;}
+40%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<nav>
+
+<div class="logo">Dia das Mulheres 💜</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Feliz Dia das Mulheres</h1>
+
+<p>
+Hoje celebro mulheres incríveis que fazem parte da minha vida.
+Vocês são inspiração, força e amor todos os dias.
+</p>
+
+<button onclick="scrollGaleria()">ver homenagem</button>
+
+</section>
+
+<section class="gallery" id="galeria">
+
+<h2>Mulheres especiais da minha vida</h2>
+
+<p>Cada foto representa uma memória e um carinho enorme.</p>
+
+<div class="grid">
+
+<div class="polaroid" onclick="abrirFoto(this)">
+<img src="foto1.jpg">
+<div class="caption">vó, sua sabedoria, carinho e história são inspirações para toda a família. 
+obrigado por todo amor que sempre nos deu. você é uma mulher incrível e muito especial para mim.</div>
+</div>
+
+<div class="polaroid" onclick="abrirFoto(this)">
+<img src="foto2.jpg">
+<div class="caption">minhas tia neide, obrigado por todo carinho, conselhos e momentos especiais. 
+vocês fazem parte da minha história e são mulheres incríveis que admiro muito.</div>
+</div>
+
+<div class="polaroid" onclick="abrirFoto(this)">
+<img src="foto3.jpg">
+<div class="caption">mãe e ju, obrigado por todo amor, cuidado e por sempre estar ao meu lado. 
+você é uma das maiores inspirações da minha vida e sou muito grato por tudo que faz por mim todos os dias. 💜</div>
+</div>
+
+<div class="polaroid" onclick="abrirFoto(this)">
+<img src="foto4.jpg">
+<div class="caption">marya, desde que você entrou na minha vida tudo ficou mais bonito. 
+obrigado por ser essa mulher incrível, companheira e cheia de amor. 
+você é muito especial para mim e sou muito feliz por ter você ao meu lado.</div>
+</div>
+<div class="polaroid" onclick="abrirFoto(this)">
+<img src="foto5.jpg">
+<div class="caption">minhas tias, feliz dia das mulheres. desejo muita saúde, felicidade e tudo de bom para você. 
+que esse dia seja especial e cheio de coisas boas</div>
+</div>
+<div class="polaroid" onclick="abrirFoto(this)">
+<img src="foto6.jpg">
+<div class="caption">obrigado por todo carinho, respeito e por sempre me receber tão bem. 
+você é uma mulher incrível e merece todo reconhecimento nesse dia especial.</div>
+</div>
+
+</div>
+
+</section>
+
+<div class="lightbox" id="lightbox" onclick="fecharFoto()">
+<img id="lightbox-img">
+</div>
+
+<script>
+
+function scrollGaleria(){
+
+document.getElementById("galeria").scrollIntoView({behavior:"smooth"})
+
+}
+
+function abrirFoto(element){
+
+let img = element.querySelector("img").src
+
+document.getElementById("lightbox-img").src = img
+document.getElementById("lightbox").style.display="flex"
+
+}
+
+function fecharFoto(){
+
+document.getElementById("lightbox").style.display="none"
+
+}
+
+/* corações */
+
+function criarCoracoes(){
+
+const container=document.getElementById("hearts")
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+
+heart.classList.add("heart")
+heart.innerHTML="💜"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.animationDuration=(Math.random()*4+5)+"s"
+
+container.appendChild(heart)
+
+setTimeout(()=>heart.remove(),7000)
+
+},500)
+
+}
+
+criarCoracoes()
+
+</script>
+
+</body>
+</html>
